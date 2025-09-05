@@ -1,0 +1,197 @@
+/* These styles are private to ManageInventory.js */
+
+.inventoryContainer {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.loadingText {
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 3rem;
+    color: #6c757d;
+}
+
+.pageHeader {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.pageHeader h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #1aab8a;
+    /* --primary-color */
+}
+
+.pageHeader p {
+    font-size: 1.1rem;
+    color: #6c757d;
+    /* --light-text */
+    margin-top: 0.5rem;
+}
+
+.managementGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+
+/* On larger screens, the form takes up less space */
+
+@media (min-width: 992px) {
+    .managementGrid {
+        grid-template-columns: 400px 1fr;
+    }
+}
+
+.formContainer {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.formContainer h2 {
+    text-align: left;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.formGroup {
+    margin-bottom: 1.25rem;
+}
+
+.formGroup label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.formGroup input {
+    width: 100%;
+    background: #f8f9fa;
+    /* --light-bg */
+    border: 1px solid #e9ecef;
+    /* --border-color */
+    padding: 12px 14px;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.formGroup input:focus {
+    outline: none;
+    border-color: #1aab8a;
+    /* --primary-color */
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    background: #1aab8a;
+    /* --primary-color */
+    color: #fff;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background: #168a6f;
+    /* --primary-hover */
+}
+
+.inventoryGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.medicineCard {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #e9ecef;
+}
+
+.medicineCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.medicineImage {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background-color: #f8f9fa;
+}
+
+.medicineInfo {
+    padding: 1rem;
+}
+
+.medicineInfo h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.medicineInfo p {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: block;
+    color: #212529;
+}
+
+.stock {
+    font-size: 0.8rem;
+    color: #1aab8a;
+    background: rgba(26, 171, 138, 0.1);
+    padding: 4px 8px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-weight: 500;
+}
+
+.emptyState {
+    grid-column: 1 / -1;
+    /* Make it span the full width of the grid */
+    text-align: center;
+    padding: 4rem;
+    background: #fff;
+    border-radius: 12px;
+    border: 2px dashed #e9ecef;
+}
+
+.emptyState i {
+    font-size: 3rem;
+    color: #ced4da;
+    margin-bottom: 1rem;
+}
+
+.emptyState p {
+    font-size: 1.1rem;
+    color: #6c757d;
+}

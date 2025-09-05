@@ -1,0 +1,346 @@
+/* --- TATA 1MG INSPIRED REDESIGN --- */
+
+
+/* 1. Global Styles & Color Palette */
+
+:root {
+    --primary-color: #1aab8a;
+    /* A modern, trustworthy teal/green */
+    --primary-hover: #168a6f;
+    --secondary-color: #ff6f61;
+    /* A vibrant accent for offers */
+    --light-bg: #f8f9fa;
+    --dark-text: #212529;
+    --light-text: #041e08;
+    --border-color: #b6f016;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    background-color: #fff;
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+.text-primary {
+    color: var(--primary-color);
+}
+
+
+/* --- 2. Upgraded Navbar --- */
+
+.navbar {
+    background: #fff;
+    color: var(--dark-text);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar h1 {
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.navbar a {
+    text-decoration: none;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.navbar ul li {
+    margin: 0 15px;
+}
+
+.navbar a,
+.navbar button {
+    color: var(--dark-text);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.navbar a:hover,
+.navbar button:hover {
+    color: var(--primary-color);
+}
+
+.navbar .btn {
+    padding: 8px 16px;
+    margin-left: 10px;
+}
+
+.navbar .btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.navbar .btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+
+/* --- 3. New Homepage (Landing Page) --- */
+
+
+/* Hero Section with Background Image */
+
+.hero-section-1mg {
+    position: relative;
+    text-align: center;
+    padding: 6rem 2rem;
+    background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    border-radius: 0 0 20px 20px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 86, 68, 0.6);
+    z-index: 1;
+    border-radius: 0 0 20px 20px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+.hero-search-form {
+    display: flex;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: var(--card-shadow);
+    border-radius: 50px;
+}
+
+.hero-search-form input {
+    width: 100%;
+    padding: 18px 25px;
+    border: none;
+    border-radius: 50px 0 0 50px;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.hero-search-form .btn {
+    border-radius: 0 50px 50px 0;
+    font-size: 1.1rem;
+    padding: 18px 30px;
+}
+
+
+/* Features Section */
+
+.features-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    text-align: center;
+    margin-top: -3rem;
+    position: relative;
+    z-index: 10;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    width: 220px;
+    text-decoration: none;
+    color: var(--dark-text);
+    transition: transform 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    font-size: 1.2rem;
+}
+
+
+/* Offers & Coupons Section */
+
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.coupon-card {
+    background: linear-gradient(135deg, var(--primary-color), #23d2a8);
+    color: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--card-shadow);
+}
+
+.coupon-card.coupon-alt {
+    background: linear-gradient(135deg, var(--secondary-color), #ff8a80);
+}
+
+.coupon-content h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.coupon-content p {
+    opacity: 0.9;
+    text-align: left;
+}
+
+.coupon-code {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    padding: 0.8rem 1.2rem;
+    text-align: center;
+}
+
+.coupon-code span {
+    display: block;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.coupon-code strong {
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+
+
+/* General Sections */
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+    font-weight: 600;
+}
+
+.search-results {
+    margin-top: 4rem;
+}
+
+
+/* --- 4. Redesigned Cards --- */
+
+.result-card,
+.medicine-card {
+    /* ... Keep your existing card styles ... */
+}
+
+.price {
+    /* ... Keep your existing price styles ... */
+}
+
+
+/* --- 5. New Footer --- */
+
+.footer-1mg {
+    background: var(--dark-text);
+    color: #fff;
+    padding: 4rem 2rem 2rem;
+    margin-top: 4rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-col h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.8rem;
+    text-align: left;
+}
+
+.footer-col a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-col a:hover {
+    color: #fff;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #495057;
+}

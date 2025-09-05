@@ -1,0 +1,233 @@
+/* These styles are private to CustomerDashboard.js */
+
+.dashboardContainer {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.pageHeader {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.pageHeader h1 {
+    font-size: 2.8rem;
+    /* Larger font size */
+    font-weight: 700;
+    /* Bolder */
+    color: #1aab8a;
+    /* --primary-color */
+}
+
+.pageHeader p {
+    font-size: 1.1rem;
+    color: #6c757d;
+    /* --light-text */
+    max-width: 600px;
+    margin: 0.5rem auto 0;
+}
+
+.formContainer {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    /* More rounded corners */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    /* Deeper shadow */
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.formGroup {
+    position: relative;
+    /* For adding an icon inside */
+}
+
+.formGroup input {
+    width: 100%;
+    background-color: #f8f9fa;
+    /* --light-bg */
+    border: 2px solid #e9ecef;
+    /* --border-color */
+    padding: 16px 20px 16px 50px;
+    /* Add padding for the icon */
+    border-radius: 50px;
+    /* Fully rounded search bar */
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.formGroup input:focus {
+    outline: none;
+    border-color: #1aab8a;
+    /* --primary-color */
+    box-shadow: 0 0 0 3px rgba(26, 171, 138, 0.2);
+}
+
+
+/* New style for an icon inside the search bar */
+
+.searchIcon {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    color: #6c757d;
+    /* --light-text */
+}
+
+.btn {
+    display: block;
+    background: #1aab8a;
+    /* --primary-color */
+    color: #fff;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 50px;
+    /* Match the search bar */
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1rem;
+    font-weight: 600;
+    /* Bolder text */
+    text-align: center;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(26, 171, 138, 0.3);
+}
+
+.btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.searchResults {
+    margin-top: 3rem;
+    animation: fadeIn 0.5s ease-in-out;
+    /* Add fade-in animation */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.resultsTitle {
+    text-align: left;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.errorText {
+    color: #dc3545;
+    text-align: center;
+    font-size: 1.1rem;
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 5px solid #dc3545;
+}
+
+.resultsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.medicineCard {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+}
+
+.medicineCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.medicineImage {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background-color: #f8f9fa;
+}
+
+.medicineInfo {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.medicineInfo h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.medicineInfo p {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.resultActions {
+    margin-top: auto;
+}
+
+.quantitySelector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.quantityInput {
+    width: 60px;
+    padding: 8px;
+    border: 1px solid #e9ecef;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.btnConfirm {
+    background-color: #ff6f61;
+    /* --secondary-color */
+}
+
+.btnConfirm:hover {
+    background-color: #e05a4f;
+}
+
+.btnCancel {
+    background: none;
+    color: #f01225;
+    padding: 8px 12px;
+    text-decoration: underline;
+    border: 2px;
+    cursor: pointer;
+}

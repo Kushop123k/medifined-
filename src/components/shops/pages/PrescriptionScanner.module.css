@@ -1,0 +1,148 @@
+/* These styles are private to PrescriptionScanner.js */
+
+.scannerContainer {
+    max-width: 700px;
+    /* Narrower for a focused tool */
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.pageHeader {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.pageHeader h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #1aab8a;
+    /* --primary-color */
+}
+
+.pageHeader p {
+    font-size: 1.1rem;
+    color: #6c757d;
+    /* --light-text */
+    margin-top: 0.5rem;
+}
+
+.scannerCard {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.uploadArea {
+    border: 2px dashed #e9ecef;
+    /* --border-color */
+    border-radius: 10px;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.uploadArea:hover {
+    border-color: #1aab8a;
+    /* --primary-color */
+    background-color: #f8f9fa;
+    /* --light-bg */
+}
+
+.uploadArea i {
+    font-size: 3rem;
+    color: #ced4da;
+}
+
+.uploadArea span {
+    font-weight: 600;
+    color: #495057;
+    margin-top: 1rem;
+}
+
+.uploadArea p {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.previewContainer {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.previewImage {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.changeImageButton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.btn {
+    display: block;
+    background: #1aab8a;
+    color: #fff;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 1.5rem;
+    transition: background-color 0.2s;
+}
+
+.btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.errorText {
+    color: #dc3545;
+    text-align: center;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+}
+
+.resultsContainer {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    margin-top: 2rem;
+}
+
+.resultsContainer h2 {
+    text-align: left;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.resultsText {
+    white-space: pre-wrap;
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    text-align: left;
+}

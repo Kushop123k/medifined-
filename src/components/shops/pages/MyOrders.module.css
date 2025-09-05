@@ -1,0 +1,163 @@
+/* These styles are private to MyOrders.js */
+
+.myOrdersContainer {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.loadingText {
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 3rem;
+    color: #6c757d;
+}
+
+.pageHeader {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.pageHeader h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #1aab8a;
+}
+
+.pageHeader p {
+    font-size: 1.1rem;
+    color: #6c757d;
+    max-width: 600px;
+    margin: 0.5rem auto 0;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 4rem;
+    background: #fff;
+    border-radius: 12px;
+    border: 2px dashed #e9ecef;
+}
+
+.emptyState i {
+    font-size: 3rem;
+    color: #ced4da;
+    margin-bottom: 1rem;
+}
+
+.emptyState p {
+    font-size: 1.2rem;
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    background: #1aab8a;
+    color: #fff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background: #168a6f;
+}
+
+.ordersGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.orderCard {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+}
+
+.orderCardHeader {
+    background: #f8f9fa;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.orderCardHeader h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.statusBadge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.statusPending {
+    color: #fd7e14;
+    background-color: rgba(253, 126, 20, 0.1);
+}
+
+.statusReady {
+    color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.1);
+}
+
+.statusCompleted {
+    color: #198754;
+    background-color: rgba(25, 135, 84, 0.1);
+}
+
+.statusCancelled {
+    color: #dc3545;
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.orderCardBody {
+    padding: 1.5rem;
+}
+
+.orderCardBody p {
+    margin-bottom: 0.5rem;
+    color: #6c757d;
+}
+
+.orderCardBody p strong {
+    color: #212529;
+}
+
+.orderCardItems {
+    margin-top: 1rem;
+}
+
+.orderCardItems h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.orderCardItems ul {
+    list-style: none;
+    padding: 0;
+}
+
+.orderCardItems li {
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed #e9ecef;
+    color: #495057;
+}
+
+.orderCardItems li:last-child {
+    border-bottom: none;
+}

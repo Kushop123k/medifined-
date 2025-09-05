@@ -1,0 +1,174 @@
+/* These styles are private to AdminDashboard.js */
+
+.adminDashboardContainer {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pageHeader {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.pageHeader h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #212529;
+    /* --dark-text */
+    background: linear-gradient(90deg, #1aab8a, #23d2a8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pageHeader p {
+    font-size: 1.1rem;
+    color: #6c757d;
+    /* --light-text */
+    margin-top: 0.5rem;
+}
+
+.statCardGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.statCard {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    /* --card-shadow */
+    border-left: 5px solid transparent;
+    transition: all 0.3s ease-in-out;
+}
+
+.statCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.statCard:nth-child(1) {
+    border-color: #1aab8a;
+}
+
+
+/* Users */
+
+.statCard:nth-child(2) {
+    border-color: #ff6f61;
+}
+
+
+/* Shops */
+
+.statCard:nth-child(3) {
+    border-color: #007bff;
+}
+
+
+/* Orders */
+
+.statCard i {
+    font-size: 2.5rem;
+    margin-right: 1.5rem;
+    opacity: 0.8;
+}
+
+.statCard:nth-child(1) i {
+    color: #1aab8a;
+}
+
+.statCard:nth-child(2) i {
+    color: #ff6f61;
+}
+
+.statCard:nth-child(3) i {
+    color: #007bff;
+}
+
+.statCardInfo h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.statCardInfo p {
+    color: #6c757d;
+}
+
+.adminSection {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.adminTabs {
+    display: flex;
+    border-bottom: 1px solid #e9ecef;
+    /* --border-color */
+    margin-bottom: 2rem;
+}
+
+.adminTab {
+    padding: 1rem 1.5rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #6c757d;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+.adminTab.active {
+    color: #1aab8a;
+    border-bottom-color: #1aab8a;
+}
+
+.tabContent h2 {
+    text-align: left;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tabContent table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabContent th,
+.tabContent td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e9ecef;
+    /* --border-color */
+    text-align: left;
+}
+
+.tabContent th {
+    background-color: #f8f9fa;
+    /* --light-bg */
+    font-weight: 600;
+}
+
+.tabContent tr:hover {
+    background-color: #f8f9fa;
+}

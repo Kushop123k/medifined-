@@ -1,0 +1,115 @@
+/* Background with blur medical theme */
+
+.login-page {
+    position: relative;
+    min-height: 100vh;
+    background: url("https://img.freepik.com/free-photo/doctor-holding-stethoscope_23-2147896213.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.login-page .overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 30, 70, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 1;
+}
+
+
+/* Glassmorphism Login Box */
+
+.login-box {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 40px;
+    width: 350px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.login-box h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.login-box .subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #e0e0e0;
+}
+
+
+/* Input Styling */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #ddd;
+}
+
+.form-group input:focus {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 10px #4dd0e1;
+}
+
+
+/* Button */
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: linear-gradient(45deg, #0072ff, #00c6ff);
+    transform: scale(1.05);
+}
+
+
+/* Signup link */
+
+.signup-link {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.signup-link .link {
+    color: #00e5ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.signup-link .link:hover {
+    text-decoration: underline;
+}
