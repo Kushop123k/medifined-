@@ -41,13 +41,8 @@ const Navbar = () => {
           return (
             <ul className={styles.navLinks}>
                 <li><NavLink to="/dashboard" className={navLinkClass}>Dashboard</NavLink></li>
-                <li><NavLink to="/my-orders" className={navLinkClass}>My Orders</NavLink></li>
-                <li>
-                    <NavLink to="/cart" className={navLinkClass}>
-                        <i className="fas fa-shopping-cart"></i>
-                        {totalCartItems > 0 && <span className={styles.cartBadge}>{totalCartItems}</span>}
-                    </NavLink>
-                </li>
+                <li><NavLink to="/manage-orders" className={navLinkClass}>Manage Orders</NavLink></li>
+               <li><NavLink to="/ManageInventory" className={navLinkClass}>Manage Inventory</NavLink></li>
                 <li><button onClick={onLogout} className={`${styles.btn} ${styles.btnSecondary}`}>Logout</button></li>
             </ul>
           );

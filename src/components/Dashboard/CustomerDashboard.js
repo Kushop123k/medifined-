@@ -4,6 +4,9 @@ import AuthContext from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 // 1. Import the new stylesheet. This connects the CSS to this component.
 import styles from './CustomerDashboard.module.css';
+//import AuthContext from '../../../context/AuthContext';
+import CartContext from '../../context/CartContext';
+
 
 const CustomerDashboard = () => {
     const [searchTerm, setSearchTerm] = useState('');
@@ -12,6 +15,9 @@ const CustomerDashboard = () => {
     const [error, setError] = useState('');
     const [selectedItem, setSelectedItem] = useState(null); 
     const [quantity, setQuantity] = useState(1);
+//const { isAuthenticated } = useContext(AuthContext);
+    const { addToCart } = useContext(CartContext);
+   // const navigate = useNavigate();
 
     const { isAuthenticated } = useContext(AuthContext);
     const navigate = useNavigate();
@@ -35,6 +41,21 @@ const CustomerDashboard = () => {
     const handleSelectToBuy = (itemId) => {
         setSelectedItem(itemId);
         setQuantity(1);
+    };
+ const handleAddToCart = (shop, medicine) => {
+        if (!isAuthenticated) {
+            alert('Please log in to add items to your cart.');
+            navigate('/login');
+            return;
+        }
+        addToCart({
+            _id: medicine._id,
+            medicineName: medicine.medicineName,
+            price: medicine.price,
+            imageUrl: medicine.imageUrl,
+            shopId: shop._id,
+            shopName: shop.shopName
+        });
     };
 
     const handlePlaceOrder = async (shop, medicine) => {
@@ -104,8 +125,9 @@ const CustomerDashboard = () => {
                                                     <button onClick={() => setSelectedItem(null)} className={styles.btnCancel}>Cancel</button>
                                                 </div>
                                             ) : (
-                                                <button onClick={() => handleSelectToBuy(shop.matchedMedicine._id)} className={styles.btn}>Buy Now</button>
+                                                <button onClick={() => handleAddToCart(shop, shop.matchedMedicine)} className={styles.btn}>Add to cart</button>
                                             )}
+                                            
                                         </div>
                                     </div>
                                 </div>

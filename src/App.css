@@ -1,130 +1,55 @@
-/* --- TATA 1MG INSPIRED REDESIGN --- */
-
-
-/* 1. Global Styles & Color Palette */
-
-:root {
-    --primary-color: #1aab8a;
-    /* A modern, trustworthy teal/green */
-    --primary-hover: #168a6f;
-    --secondary-color: #ff6f61;
-    /* A vibrant accent for offers */
-    --light-bg: #f8f9fa;
-    --dark-text: #212529;
-    --light-text: #041e08;
-    --border-color: #b6f016;
-    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
-}
+/* Global Styles */
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    background-color: #fff;
-    color: var(--dark-text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 4rem auto;
-    padding: 0 2rem;
-}
-
-.text-primary {
-    color: var(--primary-color);
+    color: #333;
+    overflow-x: hidden;
 }
 
 
-/* --- 2. Upgraded Navbar --- */
-
-.navbar {
-    background: #fff;
-    color: var(--dark-text);
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.navbar h1 {
-    color: var(--primary-color);
-    margin: 0;
-    font-size: 1.8rem;
-    font-weight: 700;
-}
-
-.navbar a {
-    text-decoration: none;
-}
-
-.navbar ul {
-    display: flex;
-    list-style: none;
-    align-items: center;
-}
-
-.navbar ul li {
-    margin: 0 15px;
-}
-
-.navbar a,
-.navbar button {
-    color: var(--dark-text);
-    text-decoration: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: 500;
-    padding: 0;
-    transition: color 0.2s;
-}
-
-.navbar a:hover,
-.navbar button:hover {
-    color: var(--primary-color);
-}
-
-.navbar .btn {
-    padding: 8px 16px;
-    margin-left: 10px;
-}
-
-.navbar .btn-secondary {
-    background-color: transparent;
-    border: 1px solid var(--primary-color);
-    color: var(--primary-color);
-}
-
-.navbar .btn-secondary:hover {
-    background-color: var(--primary-color);
-    color: #fff;
-}
-
-
-/* --- 3. New Homepage (Landing Page) --- */
-
-
-/* Hero Section with Background Image */
+/* Hero Section */
 
 .hero-section-1mg {
     position: relative;
-    text-align: center;
-    padding: 6rem 2rem;
+    height: 100vh;
+    /* Keep your existing background image - just add these properties for enhancement */
     background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop');
     background-size: cover;
     background-position: center;
-    color: #fff;
-    border-radius: 0 0 20px 20px;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-section-1mg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Subtle overlay that complements the medical background image */
+    background: rgba(0, 0, 0, 0.2);
+    animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
 }
 
 .hero-overlay {
@@ -133,190 +58,444 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 86, 68, 0.6);
-    z-index: 1;
-    border-radius: 0 0 20px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(1px);
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    padding: 2rem;
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .hero-content h1 {
-    font-size: 3rem;
+    font-size: 3.5rem;
     font-weight: 700;
     margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: slideInLeft 1s ease 0.3s both;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .hero-content p {
-    font-size: 1.2rem;
-    margin-bottom: 2.5rem;
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    animation: slideInRight 1s ease 0.5s both;
 }
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* Hero Search Form */
 
 .hero-search-form {
     display: flex;
-    max-width: 700px;
+    max-width: 600px;
     margin: 0 auto;
-    box-shadow: var(--card-shadow);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
     border-radius: 50px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: zoomIn 1s ease 0.7s both;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .hero-search-form input {
-    width: 100%;
-    padding: 18px 25px;
+    flex: 1;
+    padding: 1rem 1.5rem;
     border: none;
-    border-radius: 50px 0 0 50px;
+    background: transparent;
+    color: white;
     font-size: 1.1rem;
     outline: none;
+    border-radius: 50px;
+}
+
+.hero-search-form input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-search-form input:focus {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .hero-search-form .btn {
-    border-radius: 0 50px 50px 0;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    cursor: pointer;
     font-size: 1.1rem;
-    padding: 18px 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-search-form .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.hero-search-form .btn:hover::before {
+    left: 100%;
+}
+
+.hero-search-form .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+}
+
+.hero-search-form .btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
 }
 
 
 /* Features Section */
 
 .features-section {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2rem;
-    text-align: center;
-    margin-top: -3rem;
-    position: relative;
-    z-index: 10;
-}
-
-.feature-card {
-    background: #fff;
-    padding: 2rem;
-    border-radius: 10px;
-    box-shadow: var(--card-shadow);
-    width: 220px;
-    text-decoration: none;
-    color: var(--dark-text);
-    transition: transform 0.2s;
-}
-
-.feature-card:hover {
-    transform: translateY(-5px);
-}
-
-.feature-card i {
-    font-size: 2.5rem;
-    color: var(--primary-color);
-    margin-bottom: 1rem;
-}
-
-.feature-card h3 {
-    font-size: 1.2rem;
-}
-
-
-/* Offers & Coupons Section */
-
-.offers-grid {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-.coupon-card {
-    background: linear-gradient(135deg, var(--primary-color), #23d2a8);
-    color: #fff;
-    border-radius: 10px;
-    padding: 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: var(--card-shadow);
-}
-
-.coupon-card.coupon-alt {
-    background: linear-gradient(135deg, var(--secondary-color), #ff8a80);
-}
-
-.coupon-content h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    text-align: left;
-}
-
-.coupon-content p {
-    opacity: 0.9;
-    text-align: left;
-}
-
-.coupon-code {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 5px;
-    padding: 0.8rem 1.2rem;
-    text-align: center;
-}
-
-.coupon-code span {
-    display: block;
-    font-size: 0.8rem;
-    opacity: 0.8;
-}
-
-.coupon-code strong {
-    font-size: 1.3rem;
-    letter-spacing: 1px;
-}
-
-
-/* General Sections */
-
-.section-title {
-    text-align: center;
-    font-size: 2.2rem;
-    margin-bottom: 3rem;
-    font-weight: 600;
-}
-
-.search-results {
-    margin-top: 4rem;
-}
-
-
-/* --- 4. Redesigned Cards --- */
-
-.result-card,
-.medicine-card {
-    /* ... Keep your existing card styles ... */
-}
-
-.price {
-    /* ... Keep your existing price styles ... */
-}
-
-
-/* --- 5. New Footer --- */
-
-.footer-1mg {
-    background: var(--dark-text);
-    color: #fff;
-    padding: 4rem 2rem 2rem;
-    margin-top: 4rem;
-}
-
-.footer-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
 }
 
+.feature-card {
+    background: white;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.feature-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.feature-card:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.feature-card:nth-child(3) {
+    animation-delay: 0.5s;
+}
+
+.feature-card i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #1f2937;
+    transition: color 0.3s ease;
+}
+
+.feature-card:hover h3 {
+    color: #4f46e5;
+}
+
+
+/* Container */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, #1f2937 0%, #4b5563 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border-radius: 2px;
+}
+
+
+/* Offers Section */
+
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.coupon-card {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 15px 35px rgba(255, 107, 107, 0.3);
+    animation: fadeInUp 0.8s ease;
+}
+
+.coupon-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+.coupon-alt {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+    box-shadow: 0 15px 35px rgba(78, 205, 196, 0.3);
+    animation-delay: 0.2s;
+}
+
+.coupon-card:hover {
+    transform: translateY(-5px) rotate(-1deg);
+    box-shadow: 0 25px 50px rgba(255, 107, 107, 0.4);
+}
+
+.coupon-alt:hover {
+    box-shadow: 0 25px 50px rgba(78, 205, 196, 0.4);
+}
+
+.coupon-content {
+    position: relative;
+    z-index: 2;
+}
+
+.coupon-content h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.coupon-content p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+
+/* Search Results */
+
+.search-results {
+    background: #f8fafc;
+    border-radius: 20px;
+    animation: fadeIn 0.8s ease;
+}
+
+.result-card {
+    background: white;
+    padding: 2rem;
+    margin-bottom: 1rem;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.result-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-left-color: #4f46e5;
+}
+
+.result-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.result-card p {
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #10b981;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.result-card .btn {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.result-card .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+}
+
+
+/* Footer */
+
+.footer-1mg {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    color: white;
+    padding: 3rem 0 1rem;
+    margin-top: 4rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
 .footer-col h4 {
-    font-size: 1.2rem;
-    margin-bottom: 1.5rem;
-    text-align: left;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .footer-col ul {
@@ -324,23 +503,150 @@ body {
 }
 
 .footer-col ul li {
-    margin-bottom: 0.8rem;
-    text-align: left;
+    margin-bottom: 0.5rem;
 }
 
-.footer-col a {
-    color: #ccc;
+.footer-col ul li a {
+    color: #d1d5db;
     text-decoration: none;
-    transition: color 0.2s;
+    transition: all 0.3s ease;
+    position: relative;
 }
 
-.footer-col a:hover {
-    color: #fff;
+.footer-col ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    transition: width 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+.footer-col ul li a:hover::after {
+    width: 100%;
 }
 
 .footer-bottom {
+    border-top: 1px solid #374151;
+    margin-top: 2rem;
+    padding-top: 1rem;
     text-align: center;
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid #495057;
+    color: #9ca3af;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+    .hero-search-form {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .hero-search-form .btn {
+        width: 100%;
+    }
+    .features-section {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2rem 1rem;
+    }
+    .container {
+        padding: 2rem 1rem;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    .result-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section-1mg {
+        height: 80vh;
+    }
+    .hero-content {
+        padding: 1rem;
+    }
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    .coupon-card {
+        padding: 2rem 1rem;
+    }
+    .coupon-content h3 {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* Loading Animation */
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.fa-search {
+    transition: transform 0.3s ease;
+}
+
+.hero-search-form .btn:disabled .fa-search {
+    animation: spin 1s linear infinite;
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Focus styles for keyboard navigation */
+
+.hero-search-form input:focus,
+.hero-search-form .btn:focus,
+.feature-card:focus,
+.result-card .btn:focus {
+    outline: 3px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+
+/* High contrast mode support */
+
+@media (prefers-contrast: high) {
+    .feature-card,
+    .coupon-card,
+    .result-card {
+        border: 2px solid #000;
+    }
 }

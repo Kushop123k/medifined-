@@ -1,197 +1,495 @@
-/* These styles are private to ManageInventory.js */
+/* Global Container Styles */
 
 .inventoryContainer {
     max-width: 1400px;
-    margin: 2rem auto;
-    padding: 0 2rem;
+    margin: 0 auto;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.loadingText {
-    text-align: center;
-    font-size: 1.2rem;
-    padding: 3rem;
-    color: #6c757d;
-}
+
+/* Page Header */
 
 .pageHeader {
     text-align: center;
     margin-bottom: 3rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .pageHeader h1 {
     font-size: 2.5rem;
-    font-weight: 600;
-    color: #1aab8a;
-    /* --primary-color */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
 }
 
 .pageHeader p {
+    color: #6b7280;
     font-size: 1.1rem;
-    color: #6c757d;
-    /* --light-text */
-    margin-top: 0.5rem;
+    margin: 0;
 }
 
-.managementGrid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    align-items: start;
-}
-
-
-/* On larger screens, the form takes up less space */
-
-@media (min-width: 992px) {
-    .managementGrid {
-        grid-template-columns: 400px 1fr;
-    }
-}
-
-.formContainer {
-    background: #fff;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-}
-
-.formContainer h2 {
-    text-align: left;
-    margin-bottom: 1.5rem;
-    font-size: 1.5rem;
+.pageHeader strong {
+    color: #4f46e5;
     font-weight: 600;
 }
 
+
+/* Management Grid Layout */
+
+.managementGrid {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .managementGrid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+
+/* Form Container */
+
+.formContainer {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: sticky;
+    top: 2rem;
+    transition: all 0.3s ease;
+}
+
+.formContainer:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.formContainer h2 {
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+
+/* Form Groups */
+
 .formGroup {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
 }
 
 .formGroup label {
     display: block;
-    font-weight: 500;
     margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #374151;
     font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .formGroup input {
     width: 100%;
-    background: #f8f9fa;
-    /* --light-bg */
-    border: 1px solid #e9ecef;
-    /* --border-color */
-    padding: 12px 14px;
-    border-radius: 8px;
-    transition: border-color 0.2s;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f9fafb;
+    box-sizing: border-box;
 }
 
 .formGroup input:focus {
     outline: none;
-    border-color: #1aab8a;
-    /* --primary-color */
+    border-color: #4f46e5;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    transform: translateY(-1px);
 }
 
+.formGroup input:hover {
+    border-color: #d1d5db;
+    background: white;
+}
+
+
+/* Button Styles */
+
 .btn {
-    display: block;
-    width: 100%;
-    background: #1aab8a;
-    /* --primary-color */
-    color: #fff;
-    padding: 14px;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    padding: 0.8rem 2rem;
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
     cursor: pointer;
     font-size: 1rem;
     font-weight: 600;
-    margin-top: 1.5rem;
-    transition: background-color 0.2s;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
 }
 
 .btn:hover {
-    background: #168a6f;
-    /* --primary-hover */
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
 }
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btnSecondary {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+}
+
+.btnSecondary:hover {
+    box-shadow: 0 10px 25px rgba(107, 114, 128, 0.3);
+}
+
+
+/* Inventory Grid */
 
 .inventoryGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 1.5rem;
 }
 
+
+/* Medicine Cards */
+
 .medicineCard {
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    background: white;
+    border-radius: 20px;
     overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
-    border: 1px solid #e9ecef;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .medicineCard:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
 .medicineImage {
     width: 100%;
-    height: 160px;
+    height: 200px;
     object-fit: cover;
-    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.medicineCard:hover .medicineImage {
+    transform: scale(1.1);
 }
 
 .medicineInfo {
-    padding: 1rem;
+    padding: 1.5rem;
+    position: relative;
 }
 
 .medicineInfo h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.25rem;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
 }
 
 .medicineInfo p {
-    color: #6c757d;
+    color: #6b7280;
     font-size: 0.9rem;
-    margin-bottom: 0.75rem;
-}
-
-.price {
-    font-weight: 700;
-    font-size: 1.1rem;
-    display: block;
-    color: #212529;
-}
-
-.stock {
-    font-size: 0.8rem;
-    color: #1aab8a;
-    background: rgba(26, 171, 138, 0.1);
-    padding: 4px 8px;
-    border-radius: 20px;
-    display: inline-block;
-    margin-top: 0.75rem;
+    margin-bottom: 1rem;
     font-weight: 500;
 }
 
-.emptyState {
-    grid-column: 1 / -1;
-    /* Make it span the full width of the grid */
-    text-align: center;
-    padding: 4rem;
-    background: #fff;
-    border-radius: 12px;
-    border: 2px dashed #e9ecef;
-}
-
-.emptyState i {
-    font-size: 3rem;
-    color: #ced4da;
-    margin-bottom: 1rem;
-}
-
-.emptyState p {
+.price {
+    display: inline-block;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
     font-size: 1.1rem;
-    color: #6c757d;
+    margin-right: 0.5rem;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.stock {
+    display: inline-block;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+
+/* Card Actions */
+
+.cardActions {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.medicineCard:hover .cardActions {
+    opacity: 1;
+}
+
+.editBtn,
+.deleteBtn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.editBtn {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: white;
+}
+
+.editBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.deleteBtn {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.deleteBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+
+/* Modal Styles */
+
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modalContent {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    animation: slideIn 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modalContent h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #1f2937;
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.modalActions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.modalActions .btn {
+    flex: 1;
+}
+
+
+/* Loading State */
+
+.loadingText {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #6b7280;
+    padding: 3rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 2rem auto;
+    max-width: 400px;
+}
+
+
+/* Empty State */
+
+.inventoryGrid:empty::after {
+    content: 'No medicines in inventory yet. Add your first medicine using the form on the left!';
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: #6b7280;
+    font-size: 1.1rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 2px dashed #d1d5db;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .inventoryContainer {
+        padding: 1rem;
+    }
+    .pageHeader {
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .pageHeader h1 {
+        font-size: 2rem;
+    }
+    .inventoryGrid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .formContainer {
+        position: static;
+        padding: 1.5rem;
+    }
+    .modalContent {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    .cardActions {
+        opacity: 1;
+        position: static;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Focus styles for keyboard navigation */
+
+.btn:focus-visible,
+.editBtn:focus-visible,
+.deleteBtn:focus-visible {
+    outline: 3px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+.formGroup input:focus-visible {
+    outline: 3px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+
+/* High contrast mode support */
+
+@media (prefers-contrast: high) {
+    .medicineCard {
+        border: 2px solid #000;
+    }
+    .btn {
+        border: 2px solid #000;
+    }
 }
